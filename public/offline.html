@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hors ligne - CyberFormation</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #0a0e1a 0%, #1a1f2e 100%);
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      text-align: center;
+      max-width: 400px;
+    }
+    .icon {
+      font-size: 80px;
+      margin-bottom: 24px;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(0.95); }
+    }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+    p {
+      color: #94a3b8;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background: rgba(0, 255, 136, 0.1);
+      border: 1px solid rgba(0, 255, 136, 0.3);
+      color: #00ff88;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .btn:hover {
+      background: rgba(0, 255, 136, 0.2);
+    }
+    .tips {
+      margin-top: 40px;
+      padding: 20px;
+      background: rgba(30, 41, 59, 0.5);
+      border-radius: 12px;
+      text-align: left;
+    }
+    .tips h3 {
+      font-size: 14px;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+    }
+    .tips ul {
+      list-style: none;
+      font-size: 13px;
+      color: #64748b;
+    }
+    .tips li {
+      padding: 6px 0;
+      padding-left: 20px;
+      position: relative;
+    }
+    .tips li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #00ff88;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="icon">📡</div>
+    <h1>Tu es hors ligne</h1>
+    <p>
+      Pas de connexion internet détectée. Vérifie ta connexion et réessaie.
+    </p>
+    <a href="/" class="btn" onclick="window.location.reload(); return false;">
+      🔄 Réessayer
+    </a>
+    
+    <div class="tips">
+      <h3>💡 En attendant, tu peux :</h3>
+      <ul>
+        <li>Vérifier ta connexion WiFi ou données mobiles</li>
+        <li>Désactiver puis réactiver le mode avion</li>
+        <li>Te rapprocher du routeur WiFi</li>
+        <li>Redémarrer ton appareil</li>
+      </ul>
+    </div>
+  </div>
+  
+  <script>
+    // Auto-retry when online
+    window.addEventListener('online', () => {
+      window.location.reload();
+    });
+  </script>
+</body>
+</html>
